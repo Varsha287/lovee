@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Surprise</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: linear-gradient(to bottom, #ffdde1, #ee9ca7);
+    overflow: hidden;
+    position: relative;
+  }
+  #container {
+    text-align: center;
+  }
+  button {
+    padding: 10px 20px;
+    font-size: 18px;
+    margin-top: 20px;
+    cursor: pointer;
+    border-radius: 10px;
+    border: none;
+    background: #ff6f91;
+    color: white;
+  }
+  #chatBox {
+    margin-top: 20px;
+    display: none;
+  }
+  #giftBox {
+    margin-top: 30px;
+    font-size: 50px;
+    cursor: pointer;
+    display: none;
+  }
+  .message {
+    margin-top: 10px;
+    font-size: 20px;
+  }
+  .falling {
+    position: absolute;
+    top: -50px;
+    font-size: 24px;
+    animation: fall linear infinite;
+  }
+  @keyframes fall {
+    to { transform: translateY(100vh) rotate(360deg); }
+  }
+</style>
+</head>
+<body>
+<div id="container">
+  <div class="message" id="welcome">Hi Buddy!</div>
+  <button id="startBtn">Click Me</button>
+  
+  <div id="chatBox">
+    <input type="text" id="userInput" placeholder="Type here..." />
+    <button id="sendBtn">Send</button>
+  </div>
+
+  <div id="giftBox">🎁</div>
+</div>
+
+<script>
+const startBtn = document.getElementById('startBtn');
+const chatBox = document.getElementById('chatBox');
+const sendBtn = document.getElementById('sendBtn');
+const userInput = document.getElementById('userInput');
+const giftBox = document.getElementById('giftBox');
+const container = document.getElementById('container');
+const welcome = document.getElementById('welcome');
+
+// Step 1: Start the chat
+startBtn.onclick = () => {
+  chatBox.style.display = 'block';
+  startBtn.style.display = 'none';
+};
+
+// Step 2: User types message
+sendBtn.onclick = () => {
+  const text = userInput.value.trim();
+  if (text === "") return;
+
+  const userMessage = document.createElement('div');
+  userMessage.classList.add('message');
+  userMessage.textContent = text;
+  container.appendChild(userMessage);
+
+  userInput.value = "";
+  chatBox.style.display = 'none';
+
+  // Simulate reply
+  setTimeout(() => {
+    const reply = document.createElement('div');
+    reply.classList.add('message');
+    reply.textContent = "Hi Nana… okay?";
+    container.appendChild(reply);
+
+    // Show gift box after reply
+    setTimeout(() => {
+      giftBox.style.display = 'inline-block';
+    }, 1000);
+  }, 1000);
+};
+
+// Step 3: Gift box click
+giftBox.onclick = () => {
+  // Remove gift box
+  giftBox.style.display = 'none';
+
+  // Show Valentine question
+  const question = document.createElement('div');
+  question.classList.add('message');
+  question.textContent = "Will you be my Valentine?";
+  container.appendChild(question);
+
+  const yesBtn = document.createElement('button');
+  yesBtn.textContent = "Yes";
+  container.appendChild(yesBtn);
+
+  const noBtn = document.createElement('button');
+  noBtn.textContent = "No";
+  container.appendChild(noBtn);
+
+  yesBtn.onclick = () => celebrate();
+  noBtn.onclick = () => alert("Oh come on, try again! 💖");
+};
+
+// Step 4: Celebrate
+function celebrate() {
+  container.innerHTML = `<div class="message">Yay! 💖 Happy Valentine! 🎉</div>`;
+  for(let i=0; i<50; i++){
+    const flower = document.createElement('div');
+    flower.classList.add('falling');
+    flower.style.left = Math.random()*100 + 'vw';
+    flower.style.fontSize = Math.random()*30 + 20 + 'px';
+    flower.innerText = "🌸";
+    flower.style.animationDuration = (2 + Math.random()*3) + 's';
+    document.body.appendChild(flower);
+  }
+}
+</script>
+</body>
+</html>
